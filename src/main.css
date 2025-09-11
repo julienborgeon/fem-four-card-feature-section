@@ -164,6 +164,18 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .shadow-mix,
+  .shadow-mixble {
+    transition: none;
+  }
+
+  .shadow-mix:hover,
+  .shadow-mix:focus-visible {
+    transform: none;
+  }
+}
+
 :root {
   color-scheme: light;
 }
