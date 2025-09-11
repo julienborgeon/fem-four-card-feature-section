@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@font-face {
+  font-display: swap;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 200;
+  src: url("/fonts/poppins-v23-latin-200.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/poppins-v23-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  src: url("/fonts/poppins-v23-latin-600.woff2") format("woff2");
+}
+
+@theme {
+  --color-red: hsl(0, 78%, 62%);
+  --color-cyan: hsl(180, 62%, 55%);
+  --color-orange: hsl(34, 97%, 64%);
+  --color-blue: hsl(212, 86%, 64%);
+
+  --color-grey-500: hsl(234, 12%, 34%);
+  --color-grey-400: hsl(212, 6%, 44%);
+
+  --color-accent: 212 86% 64%;
+
+  --font-sans: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-poppins: "Poppins", var(--font-sans);
+
+  --breakpoint-xs: 375.999px;
+}
+
+@layer components {
+  .top-border {
+    position: relative;
+
+    &::before {
+      content: "";
+      top: 0;
+      left: 0;
+      width: 100%;
+      position: absolute;
+      height: 4px;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+  }
+  .accent-cyan {
+    &::before {
+      background-color: var(--color-cyan);
+    }
+  }
+  .accent-red {
+    &::before {
+      background-color: var(--color-red);
+    }
+  }
+  .accent-orange {
+    &::before {
+      background-color: var(--color-orange);
+    }
+  }
+  .accent-blue {
+    &::before {
+      background-color: var(--color-blue);
+    }
+  }
+
+  .card {
+    height: 100%;
+
+    @media (min-width: 68rem) {
+      height: auto;
+    }
+  }
+
+  .area-super {
+    @media (min-width: 48rem) {
+      grid-area: super;
+    }
+  }
+  .area-team {
+    @media (min-width: 48rem) {
+      grid-area: team;
+    }
+  }
+  .area-karma {
+    @media (min-width: 48rem) {
+      grid-area: karma;
+    }
+  }
+  .area-calc {
+    @media (min-width: 48rem) {
+      grid-area: calc;
+    }
+  }
+
+  .grid-cards {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "super karma"
+        "team  calc";
+    }
+
+    @media (min-width: 68rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas:
+        "super team calc"
+        "super karma calc";
+    }
+  }
+
+  .shadow-mix {
+    box-shadow:
+      0 20px 30px -12px rgba(0, 0, 0, 0.1),
+      0 12px 18px -10px rgba(0, 0, 0, 0.02),
+      0 18px 28px -14px hsl(var(--color-accent) / 0.3);
+    transition:
+      box-shadow 0.25s ease-out,
+      transform 0.25s ease-out;
+    will-change: transform, box-shadow;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .shadow-mix:hover {
+      box-shadow:
+        0 26px 36px -13px rgba(0, 0, 0, 0.1),
+        0 18px 26px -11px rgba(0, 0, 0, 0.02),
+        0 26px 36px -15px hsl(var(--color-accent) / 0.3);
+
+      transform: translateY(-3px);
+    }
+  }
+
+  .focus-ring {
+    @apply focus-visible:ring-4 focus-visible:ring-black/20 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none;
+  }
+
+  .link {
+    @apply underline decoration-black/60 decoration-1 underline-offset-2 transition-all duration-200 ease-out;
+    text-decoration-skip-ink: auto;
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      @apply text-black decoration-black underline-offset-4;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  font-synthesis-weight: none;
+}
+
+body {
+  background: white;
+  color: var(--color-grey-400);
+  font-family: var(--font-poppins);
+  font-size: 1rem;
+}
+
+svg,
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
